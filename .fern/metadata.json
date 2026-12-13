@@ -7,9 +7,9 @@
     "clientName": "LealClient",
     "packageName": "lealhq/leal"
   },
-  "originGitCommit": "c03884d025c65aea35e127adc0c37730010aac3f",
+  "originGitCommit": "10fd59114c0286b67cc90b1b74cabfd92bcf45bf",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github",
-  "sdkVersion": "0.0.22"
+  "sdkVersion": "0.0.23"
 }
