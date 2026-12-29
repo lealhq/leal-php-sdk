@@ -95,8 +95,8 @@ class LealClient
             'Authorization' => "Bearer $token",
             'X-Fern-Language' => 'PHP',
             'X-Fern-SDK-Name' => 'Leal',
-            'X-Fern-SDK-Version' => '0.0.24',
-            'User-Agent' => 'lealhq/leal/0.0.24',
+            'X-Fern-SDK-Version' => '0.0.25',
+            'User-Agent' => 'lealhq/leal/0.0.25',
         ];
 
         $this->options = $options ?? [];

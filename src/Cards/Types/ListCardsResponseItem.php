@@ -93,6 +93,12 @@ class ListCardsResponseItem extends JsonSerializableType
     public string $name;
 
     /**
+     * @var string $passLanguage Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated
+     */
+    #[JsonProperty('pass_language')]
+    public string $passLanguage;
+
+    /**
      * @var string $qrStyle What the wallet pass QR holds: 'link' (the customer's invite link with the card code after the #, readable by the Leal scanner and by `search`) or 'code' (the bare card code). Cards created before referrals use 'code'
      */
     #[JsonProperty('qr_style')]
@@ -210,6 +216,7 @@ class ListCardsResponseItem extends JsonSerializableType
      *   id: int,
      *   initialStamps: int,
      *   name: string,
+     *   passLanguage: string,
      *   qrStyle: string,
      *   refereeStamps: float,
      *   referralsEnabled: bool,
@@ -246,6 +253,7 @@ class ListCardsResponseItem extends JsonSerializableType
         $this->id = $values['id'];
         $this->initialStamps = $values['initialStamps'];
         $this->name = $values['name'];
+        $this->passLanguage = $values['passLanguage'];
         $this->qrStyle = $values['qrStyle'];
         $this->refereeStamps = $values['refereeStamps'];
         $this->referralsEnabled = $values['referralsEnabled'];

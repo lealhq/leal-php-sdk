@@ -63,6 +63,12 @@ class CreateCardsRequestCard extends JsonSerializableType
     public string $name;
 
     /**
+     * @var ?value-of<CreateCardsRequestCardPassLanguage> $passLanguage Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+     */
+    #[JsonProperty('pass_language')]
+    public ?string $passLanguage;
+
+    /**
      * @var ?value-of<CreateCardsRequestCardQrStyle> $qrStyle What the wallet pass QR holds. Defaults to 'link' for new cards
      */
     #[JsonProperty('qr_style')]
@@ -163,6 +169,7 @@ class CreateCardsRequestCard extends JsonSerializableType
      *   googleLogoStyle?: ?value-of<CreateCardsRequestCardGoogleLogoStyle>,
      *   headerText?: ?string,
      *   initialStamps?: ?int,
+     *   passLanguage?: ?value-of<CreateCardsRequestCardPassLanguage>,
      *   qrStyle?: ?value-of<CreateCardsRequestCardQrStyle>,
      *   refereeStamps?: ?float,
      *   referralsEnabled?: ?bool,
@@ -192,6 +199,7 @@ class CreateCardsRequestCard extends JsonSerializableType
         $this->headerText = $values['headerText'] ?? null;
         $this->initialStamps = $values['initialStamps'] ?? null;
         $this->name = $values['name'];
+        $this->passLanguage = $values['passLanguage'] ?? null;
         $this->qrStyle = $values['qrStyle'] ?? null;
         $this->refereeStamps = $values['refereeStamps'] ?? null;
         $this->referralsEnabled = $values['referralsEnabled'] ?? null;
