@@ -63,6 +63,12 @@ class GetCustomersResponse extends JsonSerializableType
     public string $lastName;
 
     /**
+     * @var bool $locked True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal
+     */
+    #[JsonProperty('locked')]
+    public bool $locked;
+
+    /**
      * @var array<string, mixed> $metadata Free form per customer data
      */
     #[JsonProperty('metadata'), ArrayType(['string' => 'mixed'])]
@@ -97,6 +103,7 @@ class GetCustomersResponse extends JsonSerializableType
      *   firstName: string,
      *   id: int,
      *   lastName: string,
+     *   locked: bool,
      *   metadata: array<string, mixed>,
      *   phone: string,
      *   stampCount: int,
@@ -115,6 +122,7 @@ class GetCustomersResponse extends JsonSerializableType
         $this->firstName = $values['firstName'];
         $this->id = $values['id'];
         $this->lastName = $values['lastName'];
+        $this->locked = $values['locked'];
         $this->metadata = $values['metadata'];
         $this->phone = $values['phone'];
         $this->stampCount = $values['stampCount'];
